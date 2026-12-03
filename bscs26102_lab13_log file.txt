@@ -1,0 +1,64 @@
+ICT LAB 13 – DEVELOPMENT LOG Name: Maria Arshad Roll Number: BSCS26102
+
+Note: This log records the work and values currently confirmed. No API
+keys or secret tokens are included.
+
+1.  Environment and document setup
+
+-   Task: Prepare the notebook and source PDF in Google Colab.
+-   Work: Set up the notebook workflow for reading the PDF, splitting
+    its text, creating embeddings, storing vectors, retrieving relevant
+    passages, and answering questions.
+-   Result: The PDF chatbot workflow was assembled in Colab.
+
+2.  Embedding service – Cloudflare
+
+-   Task: Generate document and query embeddings.
+-   Model: @cf/baai/bge-large-en-v1.5.
+-   Embedding dimension: 1024.
+-   Result: Embeddings were used for vector search.
+-   Security: API credentials are intentionally omitted from this log.
+
+3.  Vector database – Pinecone
+
+-   Task: Store document chunk embeddings and retrieve relevant
+    passages.
+-   Similarity metric: cosine.
+-   Retrieval setting: top_k = 4.
+-   Indexes recorded:
+    -   bscs26102-chunk200 – 200 chunks
+    -   bscs26102-chunk500 – 500 chunks
+    -   bscs26102-chunk1253 – 1,253 chunks
+
+
+4.  Language model – Groq
+
+-   Task: Generate answers using the retrieved document context.
+-   Model: openai/gpt-oss-120b.
+-   Result: The model generated answers based on retrieved PDF passages.
+-   Security: API credentials are intentionally omitted.
+
+5.  Chat interface – Gradio
+
+-   Task: Create an interactive PDF chatbot.
+-   Component: gr.ChatInterface.
+-   Interface title: PDF Chatbot.
+-   Description: Ask questions about the uploaded PDF. Follow-up
+    questions use the current chat history.
+-   Launch settings: share=True, debug=True, show_error=True.
+-   Result: The chatbot interface worked.
+
+6.  Chunk/index experiments
+
+-   Setup A: 200 chunks uploaded; index bscs26102-chunk200.
+-   Setup B: 500 chunks uploaded; index bscs26102-chunk500.
+-   Setup C: 1,253 chunks uploaded; index bscs26102-chunk1253.
+
+7.  Chatbot testing Questions tested:
+
+-   What is Artificial Intelligence?
+-   Differentiate between AI, ML and DL.
+-   What are the major applications of AI?
+
+
+
